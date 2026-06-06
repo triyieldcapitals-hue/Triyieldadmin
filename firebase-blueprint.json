@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile, configuration, and balances",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Display UID" },
+        "authUid": { "type": "string", "description": "Authentic Firebase Auth UID" },
+        "name": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "age": { "type": "integer" },
+        "occupation": { "type": "string" },
+        "kycStatus": { "type": "string" },
+        "createdAt": { "type": "integer" },
+        "inviterCode": { "type": "string", "description": "Username of direct referrer (Level A)" },
+        "parentA": { "type": "string", "description": "UID of Level A parent" },
+        "parentB": { "type": "string", "description": "UID of Level B parent" },
+        "parentC": { "type": "string", "description": "UID of Level C parent" },
+        "password": { "type": "string", "description": "Hashed password for secure transactions" }
+      },
+      "required": ["uid", "authUid", "name", "username", "email", "phone", "createdAt"]
+    },
+    "Balances": {
+      "title": "Account Balances",
+      "description": "Dynamic wallet balance sub-item",
+      "type": "object",
+      "properties": {
+        "minedBalance": { "type": "number" },
+        "purchaseBalance": { "type": "number" },
+        "stakeBalance": { "type": "number" },
+        "bonusBalance": { "type": "number" },
+        "depositBalance": { "type": "number" }
+      }
+    },
+    "Package": {
+      "title": "Running Package",
+      "description": "Staking vaults, asset plans or active mining rigs",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "principal": { "type": "number" },
+        "rate": { "type": "number" },
+        "startTime": { "type": "integer" },
+        "lastClaimTime": { "type": "integer" },
+        "lifespanDays": { "type": "integer" },
+        "status": { "type": "string" },
+        "claimedSoFar": { "type": "number" },
+        "lastDailyCheckIn": { "type": "integer" }
+      }
+    },
+    "WalletBinding": {
+      "title": "Linked Outflow Wallet",
+      "description": "Bound mobile money or crypto destination",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "network": { "type": "string" },
+        "address": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    "Transaction": {
+      "title": "Personal Ledgers",
+      "description": "Records representing deposits, withdrawals, interest gains, or staking locks",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "amount": { "type": "number" },
+        "fee": { "type": "number" },
+        "finalCredit": { "type": "number" },
+        "destination": { "type": "string" },
+        "timestamp": { "type": "integer" },
+        "status": { "type": "string" },
+        "channel": { "type": "string" },
+        "txId": { "type": "string" },
+        "carrier": { "type": "string" },
+        "reference": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/artifacts/triyield-capital-prod/users/{userId}/profile/details": {
+      "schema": "User",
+      "description": "Enclosed personal credentials for authenticated sessions"
+    },
+    "/artifacts/triyield-capital-prod/users/{userId}/balances/current": {
+      "schema": "Balances",
+      "description": "Protected client financial registers"
+    },
+    "/artifacts/triyield-capital-prod/users/{userId}/packages/{packageId}": {
+      "schema": "Package",
+      "description": "Active contracts tracking yields"
+    },
+    "/artifacts/triyield-capital-prod/users/{userId}/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Private statement audit records"
+    },
+    "/artifacts/triyield-capital-prod/public/data/users/{userId}": {
+      "schema": "User",
+      "description": "Partial public index of usernames for resolution mapping"
+    },
+    "/artifacts/triyield-capital-prod/public/data/settings/global": {
+      "schema": "object",
+      "description": "Dynamic exchange levels, limits and metrics"
+    }
+  }
+}
